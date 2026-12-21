@@ -1,15 +1,23 @@
 # The Fourth Note
 
-[A film by Agnieszka Pawtel · Watch and play the score](https://pawtelstudio-beep.github.io/the-fourth-note/)
+[A film by Agnieszka Pawtel · Watch and play the score](https://pawtelstudio.github.io/the-fourth-note/)
 
 A little whale sings three notes and waits. Can you hear what’s missing?
 
-[![The Fourth Note](The-Fourth-Note-v05.jpg)](https://pawtelstudio-beep.github.io/the-fourth-note/)
+[![Two whales facing four pearls of light in a dark canyon](The-Fourth-Note-v05.jpg)](https://pawtelstudio.github.io/the-fourth-note/)
 
 Watch the 56-second short, then tap the amber pearls from left to right. Play the blue pearl twice, with a pause in between.
 
-I worked with OpenAI Codex to build the underwater world and compose the score. The renderer measures each voice 240 times a second and uses its amplitude to animate a pearl of light. Those same voices are playable on the page.
+## Behind the scenes
 
-This repository contains the film page, the cover, five sounds and the Full HD film in six parts. The publishing step assembles a single MP4 and verifies it against the original before deployment.
+I wanted the pause after the third note to be visible even with the sound off. Three points of light leave a gap in the middle of the canyon. The returning voice completes the shape.
+
+I worked with OpenAI Codex to build the underwater world and compose the score. The renderer measures the amplitude of each voice 240 times a second and uses it to animate the glow and size of a pearl. The same voices are playable on the page. The blue pearl switches between the mother and calf, two octaves apart.
+
+## What's in this repository
+
+This is the film’s viewing page, cover, five sounds and Full HD movie. The production renderer and source score are separate. [The publishing workflow](.github/workflows/publish.yml) joins six parts of the film, checks the MP4 against the original SHA-256 and publishes a single downloadable file alongside the page and sounds.
+
+[Watch the film](https://pawtelstudio.github.io/the-fourth-note/) · [Explore CueToMove 3D](https://pawtelstudio.github.io/cue-to-move-3d/) · [Pawtel Studio](https://pawtelstudio.github.io/pawtelstudio/) · [Contact Agnieszka on LinkedIn](https://www.linkedin.com/in/pawtel/)
 
 © 2026 Agnieszka Pawtel / Pawtel Studio. All rights reserved.
