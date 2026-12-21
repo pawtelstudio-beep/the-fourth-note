@@ -10,9 +10,13 @@ Watch the 56-second short, then tap the amber pearls from left to right. Play th
 
 ## Behind the scenes
 
-I wanted the pause after the third note to be visible even with the sound off. Three points of light leave a gap in the middle of the canyon. The returning voice completes the shape.
+**Creative brief.** Make the pause after the third note visible even with the sound off. Three points of light leave a gap in the middle of the canyon. The returning voice completes the shape.
 
-I worked with OpenAI Codex to build the underwater world and compose the score. The renderer measures the amplitude of each voice 240 times a second and uses it to animate the glow and size of a pearl. The same voices are playable on the page. The blue pearl switches between the mother and calf, two octaves apart.
+**My role.** I’m Agnieszka Pawtel, the creator of Pawtel Studio. I set the story concept, creative direction and the visual approach to the pause and reply.
+
+**AI contribution.** I worked with OpenAI Codex to build the underwater world and compose the score. The renderer measures the amplitude of each voice 240 times a second and uses it to animate the glow and size of a pearl.
+
+**Result and validation.** The 56-second film and playable score let you experience the same voices in motion and through interaction. The blue pearl switches between mother and calf, two octaves apart. The publishing workflow checks the delivered MP4 against its original SHA-256.
 
 ## What's in this repository
 
