@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fourth Note · Pawtel Studio</title>
+<meta name="description" content="A humpback calf sings three notes and waits. An animated short and a playable score by Pawtel Studio.">
+<link rel="canonical" href="https://pawtelstudio-beep.github.io/the-fourth-note/">
+<meta property="og:title" content="The Fourth Note · Pawtel Studio">
+<meta property="og:description" content="A little whale sings three notes and waits. Watch the film, then play the call.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://pawtelstudio-beep.github.io/the-fourth-note/">
+<meta property="og:image" content="https://pawtelstudio-beep.github.io/the-fourth-note/The-Fourth-Note-v05.jpg">
+<meta property="og:image:alt" content="Two luminous humpback whales face one another around four pearls of light.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06121e">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eaf3f8;background:radial-gradient(ellipse at 68% 0%,#123243,#06121e 64%);font:17px/1.6 system-ui,sans-serif}
+main{width:min(1140px,91vw);margin:auto;padding:3vh 0 6vh}
+header,footer,.title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header,footer,.small{font-size:12px;color:#99baca;letter-spacing:.13em;text-transform:uppercase}
+header strong{color:#ffcb86;letter-spacing:.22em}
+h1,h2{font:normal clamp(40px,5.4vw,82px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:22px 0 16px}
+h2{font-size:33px;color:#f6cb95;margin:0 0 12px}
+i{font:italic 20px Georgia;color:#bfdae6}
+video{display:block;width:100%;max-width:121vh;margin:auto;aspect-ratio:16/9;background:#020910;object-fit:contain;box-shadow:0 24px 64px #01081177}
+article{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin:44px 0}
+p{color:#b9d1df;margin:0 0 1em}footer{border-top:1px solid #335262;padding:22px 0}
+a{color:inherit;text-underline-offset:5px}
+footer a{color:#ffcb86;padding-block:12px;font-size:14px;letter-spacing:.05em}
+footer a:hover{color:white}
+.keys{display:flex;justify-content:space-between;max-width:340px;margin:6px 0 2px}
+button{color:#ffc463;font:italic 18px Georgia;cursor:pointer;background:none;border:0;padding:9px 12px}
+button:before{content:"";display:block;width:36px;height:36px;margin:0 auto 9px;border-radius:100%;border:1px solid currentColor;background:radial-gradient(circle at 39% 29%,white,transparent 11%),radial-gradient(circle,white 2%,currentColor 8%,transparent 51%,currentColor 123%);box-shadow:0 0 20px -7px currentColor;transition:box-shadow .3s}
+button:hover:before,button.on:before{box-shadow:0 0 24px currentColor,inset 0 0 9px currentColor}
+button:last-child{color:#78eaff}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#reply{font-size:14px;color:#8fdce9;min-height:1.75em}
+@media(max-width:720px){article{grid-template-columns:1fr;gap:24px;margin:32px 0}.title{display:block}i{display:block;margin-bottom:16px}header,footer{font-size:12px;letter-spacing:.08em}body{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header><strong>Pawtel Studio</strong><span>Animated short &nbsp; / &nbsp; 00:56</span></header>
+<div class="title"><h1>The Fourth Note</h1><i>Three notes. Then the ocean holds its breath.</i></div>
+<video aria-label="The Fourth Note, a short film with an instrumental score and no dialogue" controls playsinline preload="metadata" poster="The-Fourth-Note-v05.jpg" src="The-Fourth-Note-v05.mp4">Watch <a href="The-Fourth-Note-v05.mp4">the film</a>.</video>
+<article>
+<section><h2>Play the call</h2>
+<p>Tap the three amber pearls in order. When you’re ready, tap the blue one. Tap it again to hear who else knows the answer.</p>
+<div class="keys" role="group" aria-label="Four notes from the film">
+<button aria-label="First note, C sharp">I</button><button aria-label="Second note, E">II</button>
+<button aria-label="Third note, B">III</button><button aria-label="Fourth note, A. Switch voice on each press.">IV</button></div>
+<div role="status" id="reply"></div></section>
+<section><h2>How sound becomes light</h2><p>A calf sings into an empty canyon. Its voice leaves tiny pearls hanging in the water. Three of them form a shape that feels unfinished.</p>
+<p>I worked with OpenAI Codex to build a 3D renderer and compose the score. The code measures each voice 240 times a second. Those measurements change the glow and size of each pearl, so you can follow the melody with the sound off.</p></section>
+</article>
+<footer><span>Agnieszka Pawtel &nbsp; / &nbsp; Pawtel Studio</span><a href="The-Fourth-Note-v05.mp4" download="The-Fourth-Note-Pawtel-Studio.mp4">Download Full HD · 133 MB</a></footer>
+</main>
+<script>
+const film=document.querySelector('video'), buttons=[...document.querySelectorAll('button')],reply=document.getElementById('reply');
+const clips=['one','two','three','mother','calf'].map(s=>new Audio('notes/'+s+'.wav'));
+let nextVoice=3;
+function clearKeys(){
+ for (const clip of clips) clip.pause();
+ for (const btn of buttons) btn.classList.remove('on');
+ reply.textContent='';
+}
+film.addEventListener('play',clearKeys);
+buttons.forEach((b,i)=>b.addEventListener('click',async()=>{
+ film.pause();
+ const k=i===3?nextVoice:i;
+ clearKeys();
+ if(i===3){
+  clips[7-k].pause();
+  reply.textContent=k===3?'The mother · A2':'The amber calf · A4';
+  nextVoice=7-nextVoice;
+ } else reply.textContent=['C♯5','E5','B4'][i];
+ const clip=clips[k];
+ clip.currentTime=0;
+ clip.onended=()=>b.classList.remove('on');
+ b.classList.add('on');
+ try{await clip.play()}catch(err){
+   if(err.name!=='AbortError'){b.classList.remove('on');reply.textContent='Could not play this note. Please refresh the page and try again.'}
+ }
+}));
+</script>
+</body></html>
