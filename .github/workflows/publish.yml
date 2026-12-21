@@ -24,8 +24,8 @@ jobs:
           set -euo pipefail
           mkdir -p public/notes
           cp index.html The-Fourth-Note-v05.jpg public/
-          cp one.wav two.wav three.wav mother.wav calf.wav public/notes/
-          cat film.part0{1..6} > public/The-Fourth-Note-v05.mp4
+          cp media/{one,two,three,mother,calf}.wav public/notes/
+          cat media/film.part0{1..6} > public/The-Fourth-Note-v05.mp4
           echo "1dde1aa33d2c3e483f999b806d61d83a11b05c3a26c2019efa355eacb4ad9f85  public/The-Fourth-Note-v05.mp4" | sha256sum --check
       - uses: actions/upload-pages-artifact@v5
         with:
