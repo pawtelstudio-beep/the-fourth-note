@@ -1,0 +1,35 @@
+name: Publish The Fourth Note
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
+      - name: Assemble and verify the original Full HD film
+        run: |
+          set -euo pipefail
+          mkdir -p public/notes
+          cp index.html The-Fourth-Note-v05.jpg public/
+          cp one.wav two.wav three.wav mother.wav calf.wav public/notes/
+          cat film.part0{1..6} > public/The-Fourth-Note-v05.mp4
+          echo "1dde1aa33d2c3e483f999b806d61d83a11b05c3a26c2019efa355eacb4ad9f85  public/The-Fourth-Note-v05.mp4" | sha256sum --check
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - name: Publish film page
+        id: publish
+        uses: actions/deploy-pages@v5
