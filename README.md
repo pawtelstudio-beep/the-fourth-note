@@ -14,7 +14,7 @@ Watch the 56-second short, then tap the amber pearls from left to right. Play th
 
 **My role.** I’m Agnieszka Pawtel, the creator of Pawtel Studio. I set the story concept, creative direction and the visual approach to the pause and reply.
 
-**AI contribution.** I worked with OpenAI Codex to build the underwater world and compose the score. The renderer measures the amplitude of each voice 240 times a second and uses it to animate the glow and size of a pearl.
+**AI contribution.** I worked with AI tools to build the underwater world and compose the score. The renderer measures the amplitude of each voice 240 times a second and uses it to animate the glow and size of a pearl.
 
 **Result and validation.** The 56-second film and playable score let you experience the same voices in motion and through interaction. The blue pearl switches between mother and calf, two octaves apart. The publishing workflow checks the delivered MP4 against its original SHA-256.
 
